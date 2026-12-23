@@ -114,6 +114,9 @@ struct ViewerArea: View {
                     viewModel.dismissSidebarOverlay()
                     return .handled
                 }
+                if viewModel.dismissVolumeCard() {
+                    return .handled
+                }
                 return .ignored
             }
             .onAppear { requestFocus() }

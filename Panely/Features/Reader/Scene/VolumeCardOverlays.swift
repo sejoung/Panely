@@ -18,6 +18,10 @@ struct EndOfVolumeCardOverlay: View {
                 onRestart: {
                     viewModel.restartCurrentVolume()
                     requestFocus()
+                },
+                onDismiss: {
+                    viewModel.dismissVolumeCard()
+                    requestFocus()
                 }
             )
             .animation(PanelyMotion.uiReveal, value: viewModel.showsEndOfVolumeCard)
@@ -38,6 +42,10 @@ struct PreviousVolumeCardOverlay: View {
                 previousVolumeName: name,
                 onPrevious: {
                     viewModel.previousVolume()
+                    requestFocus()
+                },
+                onDismiss: {
+                    viewModel.dismissVolumeCard()
                     requestFocus()
                 }
             )
