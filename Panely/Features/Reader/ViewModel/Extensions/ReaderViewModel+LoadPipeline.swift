@@ -235,6 +235,7 @@ extension ReaderViewModel {
         // when the new book's saved position lands at index 0 (didSet on
         // currentPageIndex doesn't fire when oldValue == newValue == 0).
         wantsPreviousVolumePrompt = false
+        endOfVolumeCardDismissed = false
         dismissVolumeNotice()
 
         loadEpoch &+= 1

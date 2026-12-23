@@ -104,6 +104,11 @@ final class ReaderViewModel {
             // backward path re-sets it immediately after the assignment when
             // landing on page 0, so we don't lose intent there.
             wantsPreviousVolumePrompt = false
+            // Only a real page change brings a dismissed card back: vertical
+            // scrolling can reassign the same index.
+            if currentPageIndex != oldValue {
+                endOfVolumeCardDismissed = false
+            }
         }
     }
     var errorMessage: String?
@@ -199,6 +204,11 @@ final class ReaderViewModel {
     /// or on an explicit backward press at 0). Cleared by any page change
     /// (`currentPageIndex` didSet) and by `load(url:)`.
     var wantsPreviousVolumePrompt: Bool = false
+
+    /// The user closed the end-of-volume card to see the page under it.
+    /// Cleared by moving to another page, by `load(url:)`, and by a forward
+    /// press on the last page (which brings the card back).
+    var endOfVolumeCardDismissed: Bool = false
 
     var openedSourceURL: URL?
     /// Whether `openedSourceURL` is a directory, once a stat has said so
