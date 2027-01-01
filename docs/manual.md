@@ -235,6 +235,10 @@ volume's filename so you know what you're about to start. Pressing
 `→` or `Space` once (or clicking **Next volume**) loads it.
 **Restart** rewinds the current volume to page 1.
 
+If the card covers the artwork, close it with its **✕** button or `Esc`.
+Pressing `→` after that brings the card back, and one more press opens the
+next volume. The **Previous** card closes the same way.
+
 ### Previous volume
 
 ![Previous-volume card](screenshots/09-previous-volume-card.png)

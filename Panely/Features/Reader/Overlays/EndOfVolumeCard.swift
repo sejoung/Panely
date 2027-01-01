@@ -8,6 +8,7 @@ struct EndOfVolumeCard: View {
     let nextVolumeName: String
     var onNext: () -> Void = {}
     var onRestart: () -> Void = {}
+    var onDismiss: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: PanelySpacing.sm) {
@@ -64,7 +65,7 @@ struct EndOfVolumeCard: View {
                 .buttonStyle(.plain)
             }
         }
-        .volumeCardChrome()
+        .volumeCardChrome(onDismiss: onDismiss)
         .padding(.bottom, PanelySpacing.xl)
         .transition(.opacity.combined(with: .move(edge: .bottom)))
     }

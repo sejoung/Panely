@@ -64,11 +64,15 @@ extension ReaderViewModel {
     /// Forward action for keyboard / space-bar handlers. When the
     /// end-of-volume card is showing, the user has already seen the cue, so
     /// pressing forward advances to the next sibling instead of no-oping.
+    /// If the user closed the card, the first press only brings it back, so
+    /// books never switch without the cue on screen.
     /// Toolbar buttons keep `next()` / `nextVolume()` separate so users can
     /// page within the final spread without auto-jumping books.
     func advanceForward() {
         if showsEndOfVolumeCard {
             nextVolume()
+        } else if isAtLastPage && endOfVolumeCardDismissed {
+            endOfVolumeCardDismissed = false
         } else {
             next()
         }

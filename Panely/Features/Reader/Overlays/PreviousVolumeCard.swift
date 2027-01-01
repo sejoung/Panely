@@ -6,6 +6,7 @@ import SwiftUI
 struct PreviousVolumeCard: View {
     let previousVolumeName: String
     var onPrevious: () -> Void = {}
+    var onDismiss: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: PanelySpacing.sm) {
@@ -44,7 +45,7 @@ struct PreviousVolumeCard: View {
             }
             .buttonStyle(.plain)
         }
-        .volumeCardChrome()
+        .volumeCardChrome(onDismiss: onDismiss)
         .padding(.top, PanelySpacing.xl)
         .transition(.opacity.combined(with: .move(edge: .top)))
     }

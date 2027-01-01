@@ -93,6 +93,63 @@ struct ReaderViewModelEndOfVolumeTests {
         #expect(vm.showsEndOfVolumeCard == false)
     }
 
+    // MARK: dismissVolumeCard
+
+    @Test func dismissedEndCardStaysHiddenUntilPageChanges() {
+        let vm = makeViewModelAtEndWithNextVolume()
+
+        #expect(vm.dismissVolumeCard() == true)
+        #expect(vm.showsEndOfVolumeCard == false)
+
+        // Vertical scrolling can re-assign the same index.
+        vm.currentPageIndex = 4
+        #expect(vm.showsEndOfVolumeCard == false)
+
+        vm.previous()
+        vm.next()
+        #expect(vm.showsEndOfVolumeCard == true)
+    }
+
+    @Test func forwardAfterDismissBringsCardBackWithoutSwitchingBooks() {
+        let vm = makeViewModelAtEndWithNextVolume()
+        vm.dismissVolumeCard()
+
+        vm.advanceForward()
+        #expect(vm.showsEndOfVolumeCard == true)
+        #expect(vm.currentPageIndex == 4)
+        #expect(vm.currentSourceURL == vm.siblings[0])
+    }
+
+    @Test func forwardStillPagesWhenLayoutChangeLeavesTheLastPage() {
+        // Dismissed on the final spread (4-5 of 6); in single layout page 5
+        // isn't the last, so forward must turn the page right away.
+        let vm = makeViewModelAtEndWithNextVolume()
+        vm.source = ComicSource(title: "Test", pages: Fixture.makeImagePages(count: 6))
+        vm.layout = .double
+        vm.currentPageIndex = 4
+        #expect(vm.dismissVolumeCard() == true)
+
+        vm.layout = .single
+        vm.advanceForward()
+        #expect(vm.currentPageIndex == 5)
+    }
+
+    @Test func dismissHidesPreviousCard() {
+        let vm = makeViewModelAtEndWithNextVolume()
+        vm.currentSourceURL = vm.siblings[1]
+        vm.currentPageIndex = 0
+        vm.goBackward()
+        #expect(vm.showsPreviousVolumeCard == true)
+
+        #expect(vm.dismissVolumeCard() == true)
+        #expect(vm.showsPreviousVolumeCard == false)
+    }
+
+    @Test func dismissReportsNothingToCloseWithoutACard() {
+        let vm = makeViewModel(pageCount: 5)
+        #expect(vm.dismissVolumeCard() == false)
+    }
+
     // MARK: nextVolumeDisplayName
 
     @Test func nextVolumeDisplayNameStripsExtension() {
@@ -311,6 +368,18 @@ struct ReaderViewModelEndOfVolumeTests {
     }
 
     // MARK: helpers
+
+    private func makeViewModelAtEndWithNextVolume() -> ReaderViewModel {
+        let vm = makeViewModel(pageCount: 5)
+        vm.layout = .single
+        vm.siblings = [
+            URL(fileURLWithPath: "/series/Vol01.cbz"),
+            URL(fileURLWithPath: "/series/Vol02.cbz")
+        ]
+        vm.currentSourceURL = vm.siblings[0]
+        vm.currentPageIndex = 4
+        return vm
+    }
 
     private func makeViewModel(pageCount: Int) -> ReaderViewModel {
         let vm = makeTestViewModel()

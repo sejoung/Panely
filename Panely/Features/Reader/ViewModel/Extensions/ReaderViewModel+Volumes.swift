@@ -188,7 +188,19 @@ extension ReaderViewModel {
     /// to advance to — last volume in a series shows nothing rather than a
     /// "completion" toast (kept simple for v1).
     var showsEndOfVolumeCard: Bool {
-        isAtLastPage && canGoNextVolume
+        isAtLastPage && canGoNextVolume && !endOfVolumeCardDismissed
+    }
+
+    /// Close whichever volume card is up so the page under it can be read.
+    /// Returns false when there was nothing to close.
+    @discardableResult
+    func dismissVolumeCard() -> Bool {
+        guard showsEndOfVolumeCard || showsPreviousVolumeCard else { return false }
+        if showsEndOfVolumeCard {
+            endOfVolumeCardDismissed = true
+        }
+        wantsPreviousVolumePrompt = false
+        return true
     }
 
     /// Filename (no extension) of the next sibling. Used as the card's
