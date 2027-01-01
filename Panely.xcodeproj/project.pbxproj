@@ -554,8 +554,8 @@
 		};
 		B2E2A0012FD0000100000003 /* XCRemoteSwiftPackageReference "onnxruntime" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/microsoft/onnxruntime-swift-package-manager";
-			requirement = { kind = exactVersion; version = 1.24.2; };
+			repositoryURL = "https://github.com/jib63/onnxruntime-swift-package-manager";
+			requirement = { kind = revision; revision = d2efe858b103207cac56eb4d01d9657677a2c87e; };
 		};
 /* End XCRemoteSwiftPackageReference section */
 

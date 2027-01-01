@@ -416,8 +416,9 @@ replaces `/Applications/Panely.app`; use `--debug` to keep them apart.
 
 Panely uses Swift Package Manager:
 
-- **[ONNX Runtime](https://github.com/microsoft/onnxruntime-swift-package-manager)** (MIT), pinned to 1.24.2 — runs manga-ocr and PP-OCRv5 in process.
-
+- **[ONNX Runtime 1.24.2](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.2)** (MIT) — runs manga-ocr and PP-OCRv5 in process.
+  The build pins a [SwiftPM mirror](https://github.com/jib63/onnxruntime-swift-package-manager/tree/d2efe858b103207cac56eb4d01d9657677a2c87e)
+  that preserves the upstream bindings and binary checksums while the original downloads are unavailable.
 - **[ZIPFoundation](https://github.com/weichsel/ZIPFoundation)** — CBZ/ZIP archive reading &amp; extraction
 - **[swift-log](https://github.com/apple/swift-log)** — logging facade behind `AppLog`
   (OSLog + the bounded diagnostic log file)

@@ -363,7 +363,9 @@ Panely는 Swift Package Manager를 사용합니다:
   업스트림에 SwiftPM 매니페스트가 없어 `Packages/UnrarKit`에 로컬 패키지로
   vendoring했고, RARLAB의 최신 UnRAR 소스로 빌드. 버전과 로컬 패치는
   `Packages/UnrarKit/README.md` 참고
-- **[ONNX Runtime](https://github.com/microsoft/onnxruntime-swift-package-manager)** (MIT), 1.24.2 고정 — manga-ocr와 PP-OCRv5를 앱 안에서 실행. [OCR 구현·검증](docs/ocr-pipeline.md) 참조.
+- **[ONNX Runtime 1.24.2](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.2)** (MIT) — manga-ocr와 PP-OCRv5를 앱 안에서 실행. [OCR 구현·검증](docs/ocr-pipeline.md) 참조.
+  공식 다운로드 경로를 사용할 수 없어 원본 바인딩과 바이너리 체크섬을 유지한
+  [SwiftPM 미러](https://github.com/jib63/onnxruntime-swift-package-manager/tree/d2efe858b103207cac56eb4d01d9657677a2c87e)의 특정 커밋으로 고정했습니다.
 - **[llama.cpp](https://github.com/ggml-org/llama.cpp)** (MIT) — 번역 모델을 앱
   안에서 GPU(Metal)로 실행. llama.cpp가 직접 배포하는 XCFramework를
   `Packages/LlamaCpp/Package.swift`에 URL과 체크섬으로 고정
